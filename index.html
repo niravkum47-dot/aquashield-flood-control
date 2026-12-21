@@ -349,7 +349,7 @@
           <div class="card-body">
             <span class="status-pill status-impl">Implemented Prototype</span>
             <h3>Dual-ESP8266 IoT Sensor Hub</h3>
-            <p>Master and Slave NodeMCU ESP8266 boards monitor water levels with ultrasonic sensing and barometric data, drive local relay actuators, display status on a 0.96" OLED, and serve a live web dashboard.</p>
+            <p>Master and Slave NodeMCU ESP8266 boards monitor water levels with HC-SR04 ultrasonic sensing, BMP180 barometric pressure, and rainfall detection, drive 6 servo gates and 4 pump relays, sound a passive buzzer siren, and serve a live web dashboard.</p>
           </div>
         </article>
 
@@ -418,7 +418,7 @@
         <div class="flow-step">
           <div class="step-num">STAGE 04</div>
           <h4>Alert &amp; Protect</h4>
-          <p>Common-anode RGB LED indicators (Green / Yellow / Red), OLED readout, and web dashboard provide immediate visual alerts and manual override.</p>
+          <p>Common-anode RGB LED indicators (Green / Yellow / Red), passive buzzer siren, and the live web dashboard provide immediate visual/audio alerts and manual override.</p>
         </div>
       </div>
     </div>
@@ -444,7 +444,7 @@
             <tr>
               <td>Dual-ESP8266 Master–Slave Firmware</td>
               <td><span class="status-pill status-impl">Implemented</span></td>
-              <td>Live telemetry sync, local web dashboard, relay manual/auto control, OLED readout.</td>
+              <td>Live telemetry sync, local web dashboard, relay manual/auto control, and buzzer alerts.</td>
             </tr>
             <tr>
               <td>RGB LED Warning State Machine</td>

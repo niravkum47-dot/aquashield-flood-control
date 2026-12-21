@@ -1,88 +1,122 @@
-# AQUASHIELD – AI-Assisted Hydraulic Flood Management Network
+<div align="center">
 
-> **Predict. Store. Divert. Protect.**  
-> An intelligent, multi-node flood prediction and automated water management system designed for high-risk river basins (such as the Ganga River Basin in Bihar, India).
+<img src="assets/hero_flood_barrier.jpg" alt="AQUASHIELD Hydraulic Flood Management" width="100%" />
+
+# AQUASHIELD
+### AI-Assisted Hydraulic Flood Management Network
+**Predict. Store. Divert. Protect.**
+
+[![Live Website](https://img.shields.io/badge/Live%20Website-GitHub%20Pages-06B6D4?style=for-the-badge&logo=github)](https://niravkum47-dot.github.io/aquashield-flood-control/)
+[![Platform](https://img.shields.io/badge/Hardware-Dual%20ESP8266-0B1F3A?style=for-the-badge&logo=espressif)](WIRING_AND_SETUP.md)
+[![Documentation](https://img.shields.io/badge/Report-10--Page%20PDF-0891B2?style=for-the-badge&logo=adobeacrobatreader)](AQUASHIELD_Project_Documentation.pdf)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](LICENSE)
+
+[🌐 Live Website](https://niravkum47-dot.github.io/aquashield-flood-control/) • [📐 Architecture](#-system-architecture) • [📸 Photo Gallery](#-visual-showcase) • [🔌 Wiring Guide](WIRING_AND_SETUP.md) • [📄 Exhibition Package](#-exhibition--documentation-package)
+
+</div>
 
 ---
 
-## 🚀 Overview
+## 🌊 Overview
 
-**AQUASHIELD** is an advanced flood-management concept and working IoT prototype designed to mitigate catastrophic riverine flooding. By combining real-time environmental telemetry (water level ultrasonic sensors, barometric pressure, rainfall detection) with automated local actuation (drainage pumps, spillway gates, and dynamic RGB warning indicators), AQUASHIELD bridges the gap between early warning and active hydraulic control.
+**AQUASHIELD** is a science exhibition engineering project and working **Dual-ESP8266 IoT flood-defence prototype** designed to mitigate catastrophic riverine flooding—with a regional focus on the **Ganga River Basin in Bihar, India** (where ~73% of the geographical area is flood-prone).
 
-The project features a **Master-Slave ESP8266 IoT architecture** communicating over local Wi-Fi / ESP-NOW, paired with a web dashboard for remote monitoring and manual override.
+The project combines:
+1. **Operational IoT Prototype (v3.0 Pro Firmware):** Real-time ultrasonic water-level monitoring, barometric & rain sensing, automated 6-servo floodgates, 4-pump relay control (with Open-Drain Active-LOW hardware fix), Common-Anode RGB LED alert states, passive buzzer siren, and a dual-portal Wi-Fi web dashboard.
+2. **Hydraulic Concept & Physical Model:** Triangular current reducers, boat passage lane, morning-glory (glory-hole) spillway diversion, off-stream retention storage, and urban/rural floodwalls.
+3. **Proposed Basin-Scale AI Extension:** Conceptual LSTM time-series flood forecasting integrating IMD rainfall and CWC river-gauge telemetry.
 
 ---
 
-## 🛠️ System Architecture & Features
+## 🏗️ System Architecture
 
-```
-[ Sensor Nodes / Slave ESP8266 ] --(Wi-Fi / MQTT / HTTP)---> [ Master ESP8266 Hub ]
-                                                                     |
-                                      +------------------------------+------------------------------+
-                                      |                              |                              |
-                             [ OLED Display ]               [ Common-Anode RGB LED ]        [ Relay Actuators ]
-                           (Real-time Telemetry)           (Warning / Flood States)         (Pumps & Gates)
+```mermaid
+flowchart LR
+    subgraph B1["Board 1: Master Hub (ESP8266)"]
+        S1["HC-SR04 Ultrasonic\nWater Level"]
+        S2["GY-68 BMP180\nPressure & Temp"]
+        S3["Rain Drop Sensor\n(ADC0)"]
+        LED["Common-Anode RGB LED\nGreen / Yellow / Red"]
+        BUZ["5V Passive Buzzer\nWarning & Flood Siren"]
+        R0["Master Warning Pump Relay"]
+        WEB["Wi-Fi AP: AquaShield_Hub\n192.168.4.1 (/ & /admin)"]
+        S1 & S2 & S3 --> WEB
+        WEB --> LED & BUZ & R0
+    end
+
+    subgraph B2["Board 2: Active Flood Defence (ESP8266 Slave)"]
+        G1["6x SG90 Servo Gates\n(Urban, Rural, Storage)"]
+        P1["3x Pump Relays\n(2x Normal + 12V Surge)"]
+        BTN["4x Visitor Buttons\n(Sim, Reset, Test, Siren)"]
+    end
+
+    WEB <-->|"ESP-NOW / Wi-Fi Sync"| B2
 ```
 
-1. **Dual-Node ESP8266 Network:** Master unit aggregates sensor readings and hosts the local web server; Slave unit extends sensor coverage across retention basins or diversion channels.
-2. **Intelligent LED State Machine:** Custom Common-Anode RGB LED logic providing distinct visual feedback:
-   - **Green:** Normal operating conditions.
-   - **Yellow / Amber:** Warning state (elevated water level / heavy rain detected).
-   - **Red:** Critical flood state (automated actuation triggered).
-3. **Web Dashboard & Manual Override:** Responsive web interface allowing remote monitoring and safe relay control with immediate state synchronization.
-4. **Hydraulic Simulation Concept:** Conceptual scalability towards basin-wide reservoir storage, morning-glory spillway diversion, and automated floodplain zoning.
+---
+
+## 📸 Visual Showcase
+
+| Component | Status | Visual |
+| :--- | :---: | :---: |
+| **Dual-ESP8266 IoT Sensor Hub**<br/>Real-time water level, rainfall, pressure telemetry, and web control | `Implemented` | <img src="assets/smart_iot_sensor_hub.jpg" width="260" alt="IoT Sensor Hub" /> |
+| **Morning-Glory Spillway Diversion**<br/>Passive vertical drop-shaft diversion once crest elevation is exceeded | `Physical Model` | <img src="assets/glory_hole_spillway.jpg" width="260" alt="Morning-Glory Spillway" /> |
+| **Triangular Current Reducers**<br/>Staggered upstream energy dissipators with dedicated boat passage | `Physical Model` | <img src="assets/river_current_breakers.jpg" width="260" alt="Current Reducers" /> |
+| **Retention Basins & Storage**<br/>Off-stream reservoirs to attenuate peak monsoon discharge | `Proposed` | <img src="assets/water_reservoir_harvesting.jpg" width="260" alt="Retention Reservoir" /> |
+| **Urban Floodwalls & Gates**<br/>Automated sluice gates protecting dense urban & rural zones | `Proposed` | <img src="assets/urban_floodwall_city.jpg" width="260" alt="Urban Floodwall" /> |
+
+---
+
+## ⚖️ Engineering Scope: Implemented vs. Proposed
+
+| Feature / Subsystem | Status | Details |
+| :--- | :--- | :--- |
+| **Dual-ESP8266 Master–Slave Firmware** | ✅ **Implemented** | `Board1_Master` & `Board2_Slave` with live telemetry sync and `192.168.4.1` portals |
+| **Open-Drain 5V Relay Fix & Polarity Switch** | ✅ **Implemented** | Fixes 5V PNP relay "stuck ON" bug on 3.3V ESP8266 GPIOs with zero rewiring |
+| **Common-Anode RGB LED State Machine** | ✅ **Implemented** | `Green` (Normal) → `Yellow` (Warning) → `Red` (Flood) |
+| **Wet + Dry 4-Stage Flood Simulation Studio** | ✅ **Implemented** | 12V pump surge with Smart Overflow Auto-Cut + 24s choreographed dry demo |
+| **Current Reducers & Spillway Layout** | 🧪 **Physical Model** | Scaled demonstration of flow deceleration, diversion outflow, and storage |
+| **AI LSTM Flood Prediction** | 🔭 **Proposed** | Basin-scale forecasting using CWC river-level and IMD rainfall datasets |
 
 ---
 
 ## 📂 Repository Structure
 
 ```text
-├── Board1_Master/               # Master ESP8266 firmware (Web Server, Sensor Hub, Relay & LED Control)
-├── Board2_Slave/                # Slave ESP8266 firmware (Remote telemetry node)
-├── AQUASHIELD_Presentation.pptx # 18-Slide professional exhibition presentation (Widescreen 16:9)
-├── AQUASHIELD_Presentation.pdf  # PDF export of the presentation
-├── AQUASHIELD_Project_Documentation.pdf # Exact 10-page comprehensive technical project report
-├── AQUASHIELD_Presentation_Speech.pdf   # Two-presenter viva voce speech and judges Q&A script
-└── WIRING_AND_SETUP.md          # Detailed hardware wiring, pinout, and library installation guide
+├── assets/                                # Exhibition photography used on the live website & README
+├── Board1_Master/                         # Master ESP8266 firmware (Sensors, RGB LED, Buzzer, Web Server)
+├── Board2_Slave/                          # Slave ESP8266 firmware (6x Servo Gates, 3x Pump Relays, 4x Buttons)
+├── index.html                             # Responsive GitHub Pages project showcase website
+├── WIRING_AND_SETUP.md                    # Complete pinout tables, safety notes & v3.0 firmware guide
+├── AQUASHIELD_Project_Documentation.pdf   # Exact 10-page technical engineering report
+├── AQUASHIELD_Presentation.pptx           # 18-slide editable widescreen presentation (16:9)
+├── AQUASHIELD_Presentation.pdf            # High-resolution PDF export of the presentation
+├── AQUASHIELD_Presentation_Speech.pdf     # Two-presenter 4–6 min speech + 5 judges' Q&As
+├── CREDITS.md                             # Hydrological data sources & stock image attributions
+└── LICENSE                                # MIT License
 ```
 
 ---
 
-## 📋 Hardware Requirements (Prototype)
+## 🚀 Quick Start (Firmware & Web Portal)
 
-- **Microcontrollers:** 2x NodeMCU ESP8266 Wi-Fi Development Boards
-- **Water Level Sensor:** Ultrasonic Distance Sensor (HC-SR04)
-- **Environmental Sensor:** BMP180 / BME280 Barometric Pressure & Temperature Sensor
-- **Actuators:** 2-Channel 5V Relay Module (connected to drainage pumps/valves)
-- **Indicators:** 0.96" I2C OLED Display (128x64) & Common-Anode RGB LED (3.3V common VCC, RGB tied to GPIO sink pins)
-
----
-
-## ⚙️ Getting Started & Installation
-
-### 1. Arduino IDE Setup
-1. Install [Arduino IDE](https://www.arduino.cc/).
-2. Add ESP8266 board manager URL in Preferences: `http://arduino.esp8266.com/stable/package_esp8266com_index.json`
-3. Install required libraries via Library Manager:
-   - `ESP8266WiFi`
-   - `ESP8266WebServer`
-   - `Adafruit_GFX`
-   - `Adafruit_SSD1306`
-   - `NewPing` (or standard ultrasonic timing)
-
-### 2. Uploading Firmware
-- **Important:** As per system specifications, upload **`Board1_Master`** code to your Master ESP8266 board. Ensure Wi-Fi credentials in the source code match your local access point or AP mode configuration.
+1. **Wire Hardware:** Follow the pinout tables in [`WIRING_AND_SETUP.md`](WIRING_AND_SETUP.md) (ensure common `GND` across Board 1, Board 2, and the external `5V ≥ 3A` servo PSU).
+2. **Flash Firmware:** Open `Board1_Master/Board1_Master.ino` and `Board2_Slave/Board2_Slave.ino` in **Arduino IDE** with the ESP8266 board package installed.
+3. **Connect to Portal:**
+   - **Wi-Fi SSID:** `AquaShield_Hub` | **Password:** `aquashield123`
+   - **Visitor Display:** `http://192.168.4.1/`
+   - **Admin Control App:** `http://192.168.4.1/admin` *(Default PIN: `1234`)*
 
 ---
 
-## 📄 Documentation & Exhibition Package
+## 📄 Exhibition & Documentation Package
 
-All presentation slides, technical reports, and viva voce scripts are included directly in the repository root for science exhibitions and engineering evaluations:
-- **Project Report:** See `AQUASHIELD_Project_Documentation.pdf` (10 pages of in-depth hydraulic and software design).
-- **Presentation Deck:** See `AQUASHIELD_Presentation.pptx` / `AQUASHIELD_Presentation.pdf`.
-- **Speech Script:** See `AQUASHIELD_Presentation_Speech.pdf`.
+- 📘 **[Technical Project Documentation (10 Pages)](AQUASHIELD_Project_Documentation.pdf)** — Problem statement, Bihar/Ganga basin analysis, hydraulic principles, architecture, and references.
+- 📊 **[Exhibition Presentation (PDF)](AQUASHIELD_Presentation.pdf)** / **[Editable (PPTX)](AQUASHIELD_Presentation.pptx)** — 18-slide widescreen deck.
+- 🎤 **[Presentation Speech & Judges Q&A (PDF)](AQUASHIELD_Presentation_Speech.pdf)** — Two-presenter script with 30s intro and 5 technical Q&As.
 
 ---
 
-## 📜 License & Attribution
-Developed for science exhibitions and flood resilience research. All technical documentation, code, and presentation materials are open under the MIT License. See `CREDITS.md` for stock photography and research acknowledgments.
+<div align="center">
+  <sub>Built for Science Exhibition &amp; Flood Resilience Research · Licensed under <a href="LICENSE">MIT</a> · <a href="CREDITS.md">Credits &amp; Attributions</a></sub>
+</div>

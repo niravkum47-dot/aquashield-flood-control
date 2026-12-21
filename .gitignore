@@ -1,0 +1,12 @@
+# OS & Editor Junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.tmp
+*.bak
+
+# Arduino Build Artifacts
+*.bin
+*.elf
+build/
