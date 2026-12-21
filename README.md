@@ -65,6 +65,19 @@ flowchart LR
 | **Retention Basins & Storage**<br/>Off-stream reservoirs to attenuate peak monsoon discharge | `Proposed` | <img src="assets/water_reservoir_harvesting.jpg" width="260" alt="Retention Reservoir" /> |
 | **Urban Floodwalls & Gates**<br/>Automated sluice gates protecting dense urban & rural zones | `Proposed` | <img src="assets/urban_floodwall_city.jpg" width="260" alt="Urban Floodwall" /> |
 
+<details>
+<summary><b>📸 View All 15 3D Model &amp; Fluid Simulation Photos (<code>photos/</code>)</b></summary>
+
+| | | |
+| :---: | :---: | :---: |
+| <img src="photos/Screenshot%202026-10-29%20213554.png" width="260" /> | <img src="photos/Screenshot%202026-10-29%20215713.png" width="260" /> | <img src="photos/Screenshot%202026-10-29%20215729.png" width="260" /> |
+| <img src="photos/Screenshot%202026-10-29%20215742.png" width="260" /> | <img src="photos/Screenshot%202026-10-29%20222513.png" width="260" /> | <img src="photos/Screenshot%202026-10-29%20222617.png" width="260" /> |
+| <img src="photos/Screenshot%202026-10-29%20222628.png" width="260" /> | <img src="photos/Screenshot%202026-10-29%20222702.png" width="260" /> | <img src="photos/Screenshot%202026-10-29%20222849%20-%20Copy.png" width="260" /> |
+| <img src="photos/Screenshot%202026-10-29%20222908%20-%20Copy.png" width="260" /> | <img src="photos/Screenshot%202026-10-29%20222930%20-%20Copy.png" width="260" /> | <img src="photos/Screenshot%202026-10-29%20222942%20-%20Copy.png" width="260" /> |
+| <img src="photos/Screenshot%202026-10-29%20231609.png" width="260" /> | <img src="photos/Screenshot%202026-10-29%20233444.png" width="260" /> | <img src="photos/Screenshot%202026-10-29%20233517.png" width="260" /> |
+
+</details>
+
 ---
 
 ## ⚖️ Engineering Scope: Implemented vs. Proposed
@@ -84,6 +97,7 @@ flowchart LR
 
 ```text
 ├── assets/                                # Exhibition photography used on the live website & README
+├── photos/                                # 3D hydraulic model & fluid simulation screenshots (15 photos)
 ├── Board1_Master/                         # Master ESP8266 firmware (Sensors, RGB LED, Buzzer, Web Server)
 ├── Board2_Slave/                          # Slave ESP8266 firmware (6x Servo Gates, 3x Pump Relays, 4x Buttons)
 ├── index.html                             # Responsive GitHub Pages project showcase website
